@@ -37,6 +37,8 @@ private:
 	std::thread readerThread;
 	std::thread serverThread;
 	std::atomic<uint64_t> lastTick{0};
+	std::atomic<bool> redrawNow{false};  // set by the alert server so warnings show at once
+	bool radarStale = false;
 
 	std::mutex alertMutex;
 	std::vector<std::pair<int,int>> activePairs;

@@ -23,7 +23,8 @@ Run on the target **in this order**, each in its own terminal / console:
 Display and ATC_Computer wait for the Radar, and all three exit by themselves when the last aircraft leaves.
 
 Operator commands (typed into ATC_Computer): `speed <id> <vx> <vy> <vz>`, `alt <id> <z>`, `pos <id> <x> <y> <z>`, `info <id>`, `lookahead <s>`, `help`, `exit`.
-Commands are logged to `group_ap_operator_log.txt`.
+Commands are logged to `group_ap_operator_log.txt`; the airspace is logged every 30 s to `group_ap_history_log.txt` (both in the ATC_Computer working directory).
+The Display redraws its plan view every 5 s, and at once when a collision warning arrives.
 
 Shared resource names (all in `Msg_structs.h`, identical in every project):
 

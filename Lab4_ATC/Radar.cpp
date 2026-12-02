@@ -2,7 +2,7 @@
 #include <sys/dispatch.h>
 
 
-Radar::Radar(uint64_t& tick_counter) : tick_counter_ref(tick_counter), activeBufferIndex(0), timer(1,0), stopThreads(false) {
+Radar::Radar(std::atomic<uint64_t>& tick_counter) : tick_counter_ref(tick_counter), activeBufferIndex(0), timer(1,0), stopThreads(false) {
 	if (!initSharedMemory()) {
 		std::cerr << "Radar: could not set up shared memory, exiting" << std::endl;
 		exit(EXIT_FAILURE);
@@ -160,18 +160,23 @@ void Radar::ListenAirspaceArrivalAndDeparture() {
 }
 
 void Radar::ListenUpdatePosition() {
+	TimingLog timing("Radar poll + shm write", "/tmp/group_ap_timing_radar.csv");
 
     while (!stopThreads.load()) {
     	timer.waitTimer(); // Wait for the next timer interval before polling again
     	// Only poll airspace if there are planes
     	bool hasPlanes;
+    	int planeCount;
     	{
     		std::lock_guard<std::mutex> lock(airspaceMutex);
     		hasPlanes = !planesInAirspace.empty();
+    		planeCount = static_cast<int>(planesInAirspace.size());
     	}
         if (hasPlanes) {
+            timing.start();
             pollAirspace();  // Call pollAirspace() to gather position data
             writeToSharedMemory();  // Write active buffer to shared memory //For future Use
+            timing.stop(planeCount);
             wasAirspaceEmpty = false;
         } else if (!wasAirspaceEmpty){
         	// Only write empty buffer once after transition to empty
@@ -242,7 +247,7 @@ msg_plane_info Radar::getAircraftData(int id) {
 	requestMsg.data = NULL;
 
 	// Structure to hold the received position data
-	Message receiveMessage;
+	PositionReply receiveMessage;
 
 	// Send the position request to the aircraft and receive the response
 	if (MsgSend(plane_channel, &requestMsg, sizeof(requestMsg), &receiveMessage, sizeof(receiveMessage)) == -1) {
@@ -250,7 +255,7 @@ msg_plane_info Radar::getAircraftData(int id) {
 		throw std::runtime_error("Radar: Error occurred while sending request message to aircraft");
 	}
 
-	msg_plane_info received_info = *static_cast<msg_plane_info*>(receiveMessage.data);
+	msg_plane_info received_info = receiveMessage.info;
 
 	// Close the communication channel with the aircraft
 	name_close(plane_channel);

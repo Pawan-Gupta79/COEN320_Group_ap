@@ -1,5 +1,6 @@
 #include "Display.h"
 #include "ATCTimer.h"
+#include "TimingLog.h"
 #include <iostream>
 #include <iomanip>
 #include <sstream>
@@ -51,13 +52,34 @@ void Display::join() {
 }
 
 void Display::readerLoop() {
+	// Wakes every 1 s to follow the radar, but draws the plan view every DISPLAY_PERIOD_S
+	// seconds, or at once when a new collision alert arrives.
 	ATCTimer timer(1, 0);
+	TimingLog timing("Display render", "/tmp/group_ap_timing_display.csv");
+	int secondsSinceDraw = DISPLAY_PERIOD_S;  // draw on the first pass
+	uint64_t lastTimestamp = 0;
+	int staleSeconds = 0;
 	while (true) {
+		timing.start();
 		RadarSnapshot snap = takeSnapshot(shm);
 		lastTick = snap.timestamp;
 
-		std::string frame = render(snap);
-		std::cout << frame << std::flush;
+		if (snap.planes.empty() || snap.timestamp != lastTimestamp) {
+			staleSeconds = 0;
+			lastTimestamp = snap.timestamp;
+		} else {
+			++staleSeconds;
+		}
+		radarStale = staleSeconds >= STALE_AFTER_S;
+
+		bool draw = secondsSinceDraw >= DISPLAY_PERIOD_S || redrawNow.exchange(false) || snap.simulationOver;
+		if (draw) {
+			std::string frame = render(snap);
+			std::cout << frame << std::flush;
+			if (!snap.planes.empty()) timing.stop(static_cast<int>(snap.planes.size()));
+			secondsSinceDraw = 0;
+		}
+		++secondsSinceDraw;
 
 		if (snap.simulationOver) {
 			std::cout << "\nRadar reports the simulation is over. Display exiting.\n";
@@ -91,6 +113,11 @@ std::string Display::render(const RadarSnapshot& snap) {
 	    << "     Aircraft in airspace: " << std::setw(3) << snap.planes.size()
 	    << "     Active conflicts: " << pairs.size() << "\n";
 
+	if (radarStale) {
+		out << (useAnsi ? ANSI_RED : "")
+		    << " !!! RADAR DATA STALE: positions below are the last known ones !!!"
+		    << (useAnsi ? ANSI_RESET : "") << "\n";
+	}
 	for (const auto& p : pairs) {
 		out << (useAnsi ? ANSI_RED : "")
 		    << " *** COLLISION WARNING: Aircraft " << p.first << " and " << p.second << " ***"
@@ -205,12 +232,13 @@ void Display::serverLoop() {
 				std::ostringstream line;
 				line << "[t=" << lastTick.load() << "s] *** COLLISION WARNING: Aircraft "
 				     << p.first << " and " << p.second << " ***";
-				std::cout << (useAnsi ? ANSI_RED : "") << line.str()
+				std::cout << (useAnsi ? "\a" : "") << (useAnsi ? ANSI_RED : "") << line.str()
 				          << (useAnsi ? ANSI_RESET : "") << std::endl;
 				alertHistory.push_front(line.str());
 				if (alertHistory.size() > MAX_HISTORY) alertHistory.pop_back();
 			}
 		}
+		if (pairs != activePairs) redrawNow = true;
 		activePairs = pairs;
 	}
 }

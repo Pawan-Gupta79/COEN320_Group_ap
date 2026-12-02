@@ -19,8 +19,11 @@
 const double CONSTRAINT_X = 3000;
 const double CONSTRAINT_Y = 3000;
 const double CONSTRAINT_Z = 1000;
+const double CONSTRAINT_HORIZONTAL = 3000;  // radius of the horizontal separation circle
 
 #include "Msg_structs.h"  // Include the structure definition for msg_plane_info
+
+struct RadarSnapshot;
 
 class ComputerSystem {
 public:
@@ -46,6 +49,14 @@ private:
     void printAugmentedInfo(int planeID);
     bool sendCollisionToDisplay(const Message_inter_process& msg);
     void stopOperatorListener();
+
+    // Airspace history log (every HISTORY_PERIOD_S) and radar heartbeat check
+    void logAirspace(const RadarSnapshot& snap);
+    void checkRadarAlive(const RadarSnapshot& snap);
+    uint64_t nextHistoryLog = 0;
+    uint64_t lastRadarTimestamp = 0;
+    int staleCycles = 0;
+    bool radarStale = false;
 
     std::atomic<int> timeConstraintCollisionFreq{180};
 
