@@ -1,8 +1,9 @@
 #include "Radar.h"
 #include <sys/dispatch.h>
+#include "TimingLog.h"
 
 
-Radar::Radar(std::atomic<uint64_t>& tick_counter) : tick_counter_ref(tick_counter), activeBufferIndex(0), timer(1,0), stopThreads(false) {
+Radar::Radar(uint64_t& tick_counter) : tick_counter_ref(tick_counter), activeBufferIndex(0), timer(1,0), stopThreads(false) {
 	if (!initSharedMemory()) {
 		std::cerr << "Radar: could not set up shared memory, exiting" << std::endl;
 		exit(EXIT_FAILURE);
@@ -247,7 +248,7 @@ msg_plane_info Radar::getAircraftData(int id) {
 	requestMsg.data = NULL;
 
 	// Structure to hold the received position data
-	PositionReply receiveMessage;
+	Message receiveMessage;
 
 	// Send the position request to the aircraft and receive the response
 	if (MsgSend(plane_channel, &requestMsg, sizeof(requestMsg), &receiveMessage, sizeof(receiveMessage)) == -1) {
@@ -255,7 +256,7 @@ msg_plane_info Radar::getAircraftData(int id) {
 		throw std::runtime_error("Radar: Error occurred while sending request message to aircraft");
 	}
 
-	msg_plane_info received_info = receiveMessage.info;
+	msg_plane_info received_info = *static_cast<msg_plane_info*>(receiveMessage.data);
 
 	// Close the communication channel with the aircraft
 	name_close(plane_channel);

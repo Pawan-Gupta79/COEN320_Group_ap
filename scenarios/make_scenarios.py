@@ -22,23 +22,13 @@ def axis(d, v, c):
     return min(t1, t2), max(t1, t2)
 
 
-def horizontal(dx, dy, vx, vy, r):
-    a, b, c = vx * vx + vy * vy, 2 * (dx * vx + dy * vy), dx * dx + dy * dy - r * r
-    if a < 1e-9:
-        return (-math.inf, math.inf) if c < 0 else (math.inf, -math.inf)
-    disc = b * b - 4 * a * c
-    if disc <= 0:
-        return math.inf, -math.inf
-    root = math.sqrt(disc)
-    return (-b - root) / (2 * a), (-b + root) / (2 * a)
-
-
 def conflict(a, b, look):
-    """Same test as ComputerSystem::checkAxes: horizontal circle of radius 3000, |dz| < 1000."""
+    """Same test as ComputerSystem::checkAxes: |dx| < 3000, |dy| < 3000, |dz| < 1000."""
     d = [b["p"][i] - a["p"][i] for i in range(3)]
     v = [b["v"][i] - a["v"][i] for i in range(3)]
     lo, hi = 0.0, float(look)
-    for l, h in (horizontal(d[0], d[1], v[0], v[1], CX), axis(d[2], v[2], CZ)):
+    for i, c in enumerate((CX, CY, CZ)):
+        l, h = axis(d[i], v[i], c)
         lo, hi = max(lo, l), min(hi, h)
     return lo <= hi
 

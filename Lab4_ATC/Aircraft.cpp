@@ -213,13 +213,9 @@ int Aircraft::updatePosition() {
 
             	if (receivedMsg->type == MessageType::REQUEST_POSITION) {
             		msg_plane_info positionData = {id, posX, posY, posZ, speedX, speedY, speedZ};
-            		PositionReply reply;
-            		reply.msg = createPositionUpdateMessage(id, positionData);
-            		reply.msg.data = nullptr;  // position travels by value in reply.info
-            		reply.msg.dataSize = sizeof(msg_plane_info);
-            		reply.info = positionData;
+            	    Message posUpdateMessage = createPositionUpdateMessage(id, positionData);
 
-            	    MsgReply(rcvid, 0, &reply, sizeof(reply)); // Send reply with position
+            	    MsgReply(rcvid, 0, &posUpdateMessage, sizeof(posUpdateMessage)); // Send reply with position
             	} else {
             		MsgError(rcvid, ENOSYS);
             	}

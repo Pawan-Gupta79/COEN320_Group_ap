@@ -18,7 +18,6 @@
 #include "Aircraft.h"
 #include "Msg_structs.h"
 #include "ATCTimer.h"
-#include "TimingLog.h"
 
 
 // Shared memory size
@@ -26,7 +25,7 @@
 
 class Radar {
 public:
-	Radar(std::atomic<uint64_t>& tick_counter);
+	Radar(uint64_t& tick_counter);
     ~Radar();
 
     void ListenAirspaceArrivalAndDeparture();
@@ -39,7 +38,7 @@ public:
 
 private:
 
-    std::atomic<uint64_t>& tick_counter_ref;  // Store tick_counter as a reference
+    uint64_t& tick_counter_ref;  // Store tick_counter as a reference
     std::unordered_set<int> planesInAirspace ;
 
     std::thread Arrival_Departure;

@@ -19,11 +19,6 @@
 
 #define MAX_PLANES 100
 
-#define HISTORY_LOG_FILE      "group_ap_history_log.txt"
-#define HISTORY_PERIOD_S      30
-#define DISPLAY_PERIOD_S      5
-#define STALE_AFTER_S         5
-
 enum class MessageType {
     ENTER_AIRSPACE,
     EXIT_AIRSPACE,
@@ -83,12 +78,6 @@ struct SharedMemory {
     uint64_t timestamp;  // Timestamp of the last write
     bool simulation_over;
     pthread_mutex_t mutex;  // process-shared
-};
-
-// Reply to a radar poll: the position is carried by value, not through Message::data
-struct PositionReply {
-    Message msg;
-    msg_plane_info info;
 };
 
 struct Message_inter_process {

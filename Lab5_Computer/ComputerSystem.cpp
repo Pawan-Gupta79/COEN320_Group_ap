@@ -9,7 +9,6 @@
 #include <sched.h>
 #include <sys/dispatch.h>
 #include <cstring> // For memcpy
-#include <fstream>
 
 // COEN320 Task 3.1, set the display channel name (it should be the same as the Coen320_Lab (Task0) Display channel name)
 #define display_channel_name DISPLAY_CHANNEL_NAME
@@ -56,12 +55,6 @@ void ComputerSystem::cleanupSharedMemory() {
 }
 
 bool ComputerSystem::startMonitoring() {
-	{
-		std::ofstream history(HISTORY_LOG_FILE, std::ios::trunc);
-		if (!history) {
-			perror("ComputerSystem: cannot create history log");
-		}
-	}
 	operatorChannel = name_attach(NULL, COMPUTER_CHANNEL_NAME, 0);
 	if (operatorChannel == NULL) {
 		perror("ComputerSystem: name_attach failed");
@@ -115,18 +108,9 @@ void ComputerSystem::monitorAirspace() {
 		wasEmpty = isEmpty;
 		firstPass = false;
 
-		checkRadarAlive(snap);
-
 		//**************Call Collision Detector*********************
 		checkCollision(snap.timestamp, snap.planes);
 		if (!snap.planes.empty()) timing.stop(static_cast<int>(snap.planes.size()));
-
-		// second test: radar time went back (new Radar), restart the 30 s schedule
-		if (snap.timestamp >= nextHistoryLog ||
-		    nextHistoryLog > snap.timestamp + HISTORY_PERIOD_S) {
-			logAirspace(snap);
-			nextHistoryLog = snap.timestamp + HISTORY_PERIOD_S;
-		}
 
         // Sleep for a short interval before the next poll
 		timer.waitTimer();
@@ -154,7 +138,7 @@ void ComputerSystem::checkCollision(uint64_t currentTime, std::vector<msg_plane_
 
     for (const auto& p : current) {
     	if (lastCollisions.find(p) == lastCollisions.end()) {
-    		std::cout << "\a[t=" << currentTime << "s] *** COLLISION WARNING: Aircraft "
+    		std::cout << "[t=" << currentTime << "s] *** COLLISION WARNING: Aircraft "
     		          << p.first << " and " << p.second << " within "
     		          << timeConstraintCollisionFreq.load() << "s ***" << std::endl;
     	}
@@ -320,46 +304,5 @@ void ComputerSystem::stopOperatorListener() {
 	if (operatorChannel != nullptr) {
 		name_detach(operatorChannel, 0);
 		operatorChannel = nullptr;
-	}
-}
-
-void ComputerSystem::logAirspace(const RadarSnapshot& snap) {
-	std::ofstream log(HISTORY_LOG_FILE, std::ios::app);
-	if (!log) {
-		perror("ComputerSystem: cannot open history log");
-		return;
-	}
-	std::time_t now = std::time(nullptr);
-	char stamp[32];
-	std::strftime(stamp, sizeof(stamp), "%Y-%m-%d %H:%M:%S", std::localtime(&now));
-	log << "[" << stamp << "] radar t=" << snap.timestamp << " s, "
-	    << snap.planes.size() << " aircraft, " << lastCollisions.size() << " conflicts\n";
-	log << std::fixed << std::setprecision(0);
-	for (const auto& p : snap.planes) {
-		log << "  id " << p.id << "  pos (" << p.PositionX << ", " << p.PositionY << ", " << p.PositionZ
-		    << ")  vel (" << p.VelocityX << ", " << p.VelocityY << ", " << p.VelocityZ << ")\n";
-	}
-	for (const auto& c : lastCollisions) {
-		log << "  conflict " << c.first << " and " << c.second << "\n";
-	}
-}
-
-void ComputerSystem::checkRadarAlive(const RadarSnapshot& snap) {
-	// The Radar only writes while aircraft are in the airspace, so a frozen timestamp
-	// only means trouble when the last picture still had aircraft in it.
-	if (snap.planes.empty() || snap.timestamp != lastRadarTimestamp) {
-		if (radarStale) {
-			std::cout << "Radar data is updating again (t=" << snap.timestamp << "s)." << std::endl;
-		}
-		radarStale = false;
-		staleCycles = 0;
-		lastRadarTimestamp = snap.timestamp;
-		return;
-	}
-	++staleCycles;
-	if (!radarStale && staleCycles >= STALE_AFTER_S) {
-		radarStale = true;
-		std::cout << "\a*** WARNING: radar data has not changed for " << staleCycles
-		          << " s (Radar not responding?). Showing last known positions. ***" << std::endl;
 	}
 }

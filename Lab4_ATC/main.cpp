@@ -3,7 +3,7 @@
 #include "ATCTimer.h"
 
 // Global tick counter
-std::atomic<uint64_t> tick_counter{0}; // Counter for time ticks (shared with the Radar thread)
+uint64_t tick_counter = 0; // Counter for time ticks
 std::atomic<bool> running(true);  // Flag to control the timer thread
 
 // Function to increment the tick_counter every second
