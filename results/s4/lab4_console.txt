@@ -1,0 +1,66 @@
+Reading aircraft from /tmp/s4_medium_20.txt
+Radar: shared memory /group_ap_radar_shm created (5632 bytes)
+Creating Aircraft 1: Pos(46732, 57762, 26077) Speed(-107, 220, 0) ArrivalTime(0)
+Creating Aircraft 2: Pos(25425, 50736, 34097) Speed(-120, 151, 0) ArrivalTime(1)
+Plane 1 added to airspace
+Creating Aircraft 3: Pos(53514, 48786, 19948) Speed(-268, 33, 0) ArrivalTime(2)
+Creating Aircraft 4: Pos(21419, 71448, 32957) Speed(-122, -126, 0) ArrivalTime(3)
+Creating Aircraft 5: Pos(57915, 71362, 26401) Speed(180, -141, 0) ArrivalTime(4)
+Creating Aircraft 6: Pos(30098, 44612, 17947) Speed(-142, -59, 0) ArrivalTime(5)
+Creating Aircraft 7: Pos(48795, 42811, 26446) Speed(84, 233, 0) ArrivalTime(6)
+Creating Aircraft 8: Pos(57381, 73987, 24686) Speed(-197, 156, 0) ArrivalTime(7)
+Creating Aircraft 9: Pos(39365, 26616, 21665) Speed(-174, 93, 0) ArrivalTime(8)
+Creating Aircraft 10: Pos(45661, 51112, 26186) Speed(239, -63, 0) ArrivalTime(9)
+Creating Aircraft 11: Pos(60480, 71969, 21759) Speed(215, -209, 0) ArrivalTime(10)
+Creating Aircraft 12: Pos(27019, 55234, 21021) Speed(156, -254, 0) ArrivalTime(11)
+Creating Aircraft 13: Pos(72216, 32308, 19361) Speed(121, 97, 0) ArrivalTime(12)
+Creating Aircraft 14: Pos(43696, 64657, 22984) Speed(-190, -303, 0) ArrivalTime(13)
+Creating Aircraft 15: Pos(43035, 30372, 37658) Speed(-201, 96, 0) ArrivalTime(14)
+Creating Aircraft 16: Pos(57010, 21908, 29603) Speed(-41, -106, 0) ArrivalTime(15)
+Creating Aircraft 17: Pos(33017, 71507, 16699) Speed(412, 180, 0) ArrivalTime(16)
+Creating Aircraft 18: Pos(43248, 55393, 36653) Speed(242, 61, 0) ArrivalTime(17)
+Creating Aircraft 19: Pos(55958, 31898, 24337) Speed(-229, -174, 0) ArrivalTime(18)
+Creating Aircraft 20: Pos(58190, 21868, 30850) Speed(-370, 120, 0) ArrivalTime(19)
+Plane 2 added to airspace
+Plane 3 added to airspace
+Plane 4 added to airspace
+Plane 5 added to airspace
+Plane 6 added to airspace
+Plane 7 added to airspace
+Plane 8 added to airspace
+Plane 9 added to airspace
+Plane 10 added to airspace
+Plane 11 added to airspace
+Plane 12 added to airspace
+Plane 13 added to airspace
+Plane 14 added to airspace
+Plane 15 added to airspace
+Plane 16 added to airspace
+Plane 17 added to airspace
+Plane 18 added to airspace
+Plane 19 added to airspace
+Plane 20 added to airspace
+Plane 8 removed from airspace
+Plane 17 removed from airspace
+Plane 20 removed from airspace
+Plane 4 removed from airspace
+Plane 1 removed from airspace
+Plane 11 removed from airspace
+Plane 3 removed from airspace
+Plane 19 removed from airspace
+Plane 2 removed from airspace
+Plane 6 removed from airspace
+Plane 16 removed from airspace
+Plane 14 removed from airspace
+Plane 12 removed from airspace
+Plane 15 removed from airspace
+Plane 9 removed from airspace
+Plane 10 removed from airspace
+Plane 5 removed from airspace
+Plane 13 removed from airspace
+Plane 7 removed from airspace
+Plane 18 removed from airspace
+All aircraft have finished their tasks and are no longer active.
+Main function received signal that all aircraft are inactive.
+[timing] Radar poll + shm write: 251 cycles, best 0.065 ms, avg 0.463 ms, worst 0.985 ms (at 20 aircraft)
+Radar: simulation over, notifying readers...

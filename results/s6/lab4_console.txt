@@ -1,0 +1,336 @@
+Reading aircraft from /tmp/s6_overload_110.txt
+Radar: shared memory /group_ap_radar_shm created (5632 bytes)
+Creating Aircraft 1: Pos(72412, 68839, 25657) Speed(155, 66, 0) ArrivalTime(0)
+Creating Aircraft 2: Pos(79493, 29322, 20293) Speed(-344, -102, 0) ArrivalTime(1)
+Creating Aircraft 3: Pos(33507, 33942, 20710) Speed(107, -183, 0) ArrivalTime(2)
+Plane 1 added to airspace
+Creating Aircraft 4: Pos(70907, 48329, 30596) Speed(122, -115, 0) ArrivalTime(3)
+Creating Aircraft 5: Pos(47179, 68402, 22742) Speed(10, -297, 0) ArrivalTime(4)
+Creating Aircraft 6: Pos(67791, 67868, 33867) Speed(140, -39, 0) ArrivalTime(5)
+Creating Aircraft 7: Pos(55836, 27767, 21238) Speed(-9, -113, 0) ArrivalTime(6)
+Creating Aircraft 8: Pos(21471, 36588, 32613) Speed(-107, 52, 0) ArrivalTime(7)
+Creating Aircraft 9: Pos(72328, 52429, 23254) Speed(-218, -347, 0) ArrivalTime(8)
+Creating Aircraft 10: Pos(34942, 76578, 31318) Speed(93, -463, 0) ArrivalTime(9)
+Creating Aircraft 11: Pos(68112, 30613, 19023) Speed(205, -12, 0) ArrivalTime(10)
+Creating Aircraft 12: Pos(73661, 67319, 30484) Speed(160, 136, 0) ArrivalTime(11)
+Creating Aircraft 13: Pos(65067, 43501, 38629) Speed(180, -206, 0) ArrivalTime(12)
+Creating Aircraft 14: Pos(53835, 60576, 21933) Speed(-247, -76, 0) ArrivalTime(13)
+Creating Aircraft 15: Pos(53390, 32870, 37142) Speed(220, -99, 0) ArrivalTime(14)
+Creating Aircraft 16: Pos(34295, 66717, 29193) Speed(-200, 38, 0) ArrivalTime(15)
+Creating Aircraft 17: Pos(27185, 55313, 22528) Speed(37, 181, 0) ArrivalTime(16)
+Creating Aircraft 18: Pos(24027, 75354, 31288) Speed(264, -311, 0) ArrivalTime(17)
+Creating Aircraft 19: Pos(79179, 78929, 38984) Speed(-208, -412, 0) ArrivalTime(18)
+Creating Aircraft 20: Pos(73380, 36119, 24747) Speed(-119, -212, 0) ArrivalTime(19)
+Creating Aircraft 21: Pos(29452, 39642, 36497) Speed(285, -109, 0) ArrivalTime(20)
+Creating Aircraft 22: Pos(59245, 39977, 23577) Speed(161, -205, 0) ArrivalTime(21)
+Creating Aircraft 23: Pos(70543, 58434, 26957) Speed(162, -363, 0) ArrivalTime(22)
+Creating Aircraft 24: Pos(25673, 77566, 18237) Speed(321, -11, 0) ArrivalTime(23)
+Creating Aircraft 25: Pos(79309, 37425, 17122) Speed(124, 27, 0) ArrivalTime(24)
+Creating Aircraft 26: Pos(49711, 65558, 30631) Speed(-265, -64, 0) ArrivalTime(25)
+Creating Aircraft 27: Pos(25095, 44300, 36403) Speed(126, 278, 0) ArrivalTime(26)
+Creating Aircraft 28: Pos(28666, 22750, 37154) Speed(77, -112, 0) ArrivalTime(27)
+Creating Aircraft 29: Pos(71310, 57514, 19710) Speed(-381, 70, 0) ArrivalTime(28)
+Creating Aircraft 30: Pos(45944, 41134, 33071) Speed(131, -258, 0) ArrivalTime(29)
+Creating Aircraft 31: Pos(64732, 77817, 24982) Speed(147, -34, 0) ArrivalTime(30)
+Creating Aircraft 32: Pos(46792, 75697, 36944) Speed(-118, 123, 0) ArrivalTime(31)
+Creating Aircraft 33: Pos(32853, 57582, 21947) Speed(391, 23, 0) ArrivalTime(32)
+Creating Aircraft 34: Pos(50147, 58536, 17979) Speed(287, -86, 0) ArrivalTime(33)
+Creating Aircraft 35: Pos(57624, 42795, 16325) Speed(-30, -207, 0) ArrivalTime(34)
+Creating Aircraft 36: Pos(33098, 35735, 33449) Speed(331, 83, 0) ArrivalTime(35)
+Creating Aircraft 37: Pos(62399, 50240, 24494) Speed(-340, -131, 0) ArrivalTime(36)
+Creating Aircraft 38: Pos(49513, 24720, 18914) Speed(-236, 428, 0) ArrivalTime(37)
+Creating Aircraft 39: Pos(29080, 70137, 33388) Speed(-149, 117, 0) ArrivalTime(38)
+Creating Aircraft 40: Pos(29421, 74838, 32648) Speed(-157, -31, 0) ArrivalTime(39)
+Creating Aircraft 41: Pos(42812, 73663, 37754) Speed(353, 35, 0) ArrivalTime(40)
+Creating Aircraft 42: Pos(57902, 20310, 22683) Speed(-56, 352, 0) ArrivalTime(41)
+Creating Aircraft 43: Pos(63567, 46382, 17913) Speed(203, -148, 0) ArrivalTime(42)
+Creating Aircraft 44: Pos(79506, 35891, 31008) Speed(3, -153, 0) ArrivalTime(43)
+Creating Aircraft 45: Pos(26174, 44460, 21073) Speed(-44, -206, 0) ArrivalTime(44)
+Creating Aircraft 46: Pos(48724, 70463, 22406) Speed(106, 124, 0) ArrivalTime(45)
+Creating Aircraft 47: Pos(35021, 23782, 34303) Speed(359, -55, 0) ArrivalTime(46)
+Creating Aircraft 48: Pos(51954, 34794, 36419) Speed(-12, -193, 0) ArrivalTime(47)
+Creating Aircraft 49: Pos(37193, 32306, 22969) Speed(-221, -23, 0) ArrivalTime(48)
+Creating Aircraft 50: Pos(74235, 54816, 19105) Speed(108, -11, 0) ArrivalTime(49)
+Creating Aircraft 51: Pos(37939, 78508, 34245) Speed(59, 113, 0) ArrivalTime(50)
+Creating Aircraft 52: Pos(60015, 60035, 32164) Speed(171, 247, 0) ArrivalTime(51)
+Creating Aircraft 53: Pos(63023, 42274, 19518) Speed(-188, -199, 0) ArrivalTime(52)
+Creating Aircraft 54: Pos(73902, 40414, 35206) Speed(125, -84, 0) ArrivalTime(53)
+Creating Aircraft 55: Pos(46123, 61693, 23135) Speed(225, -144, 0) ArrivalTime(54)
+Creating Aircraft 56: Pos(73313, 41405, 26331) Speed(120, -38, 0) ArrivalTime(55)
+Creating Aircraft 57: Pos(46912, 68252, 16991) Speed(238, -13, 0) ArrivalTime(56)
+Creating Aircraft 58: Pos(65700, 41107, 25159) Speed(197, -195, 0) ArrivalTime(57)
+Creating Aircraft 59: Pos(69211, 50884, 18293) Speed(-119, -328, 0) ArrivalTime(58)
+Creating Aircraft 60: Pos(22020, 58554, 26383) Speed(-139, -223, 0) ArrivalTime(59)
+Creating Aircraft 61: Pos(38756, 77286, 35861) Speed(135, -373, 0) ArrivalTime(60)
+Creating Aircraft 62: Pos(51850, 32717, 32567) Speed(84, -139, 0) ArrivalTime(61)
+Creating Aircraft 63: Pos(34033, 23309, 33692) Speed(97, -134, 0) ArrivalTime(62)
+Creating Aircraft 64: Pos(59356, 71769, 29963) Speed(99, 129, 0) ArrivalTime(63)
+Creating Aircraft 65: Pos(49711, 25474, 22696) Speed(-230, 35, 0) ArrivalTime(64)
+Creating Aircraft 66: Pos(62022, 36511, 18750) Speed(76, 306, 0) ArrivalTime(65)
+Creating Aircraft 67: Pos(27106, 32042, 32784) Speed(218, -144, 0) ArrivalTime(66)
+Creating Aircraft 68: Pos(63830, 31972, 26103) Speed(-132, -140, 0) ArrivalTime(67)
+Creating Aircraft 69: Pos(34728, 57813, 18616) Speed(-183, 11, 0) ArrivalTime(68)
+Creating Aircraft 70: Pos(55872, 63825, 22137) Speed(-261, -229, 0) ArrivalTime(69)
+Creating Aircraft 71: Pos(30709, 61859, 36058) Speed(-158, -261, 0) ArrivalTime(70)
+Creating Aircraft 72: Pos(27769, 34398, 23468) Speed(-29, -141, 0) ArrivalTime(71)
+Creating Aircraft 73: Pos(65418, 68403, 27358) Speed(186, -295, 0) ArrivalTime(72)
+Creating Aircraft 74: Pos(46225, 40510, 27100) Speed(204, -203, 0) ArrivalTime(73)
+Creating Aircraft 75: Pos(46089, 67209, 34342) Speed(4, 148, 0) ArrivalTime(74)
+Creating Aircraft 76: Pos(43849, 31027, 20429) Speed(21, 447, 0) ArrivalTime(75)
+Creating Aircraft 77: Pos(24344, 39016, 17076) Speed(421, -203, 0) ArrivalTime(76)
+Creating Aircraft 78: Pos(78508, 45917, 26725) Speed(111, 73, 0) ArrivalTime(77)
+Creating Aircraft 79: Pos(76469, 45920, 19100) Speed(106, -150, 0) ArrivalTime(78)
+Creating Aircraft 80: Pos(59768, 50588, 16445) Speed(167, -91, 0) ArrivalTime(79)
+Creating Aircraft 81: Pos(70222, 21429, 30284) Speed(-12, -92, 0) ArrivalTime(80)
+Creating Aircraft 82: Pos(40989, 50476, 26364) Speed(8, -259, 0) ArrivalTime(81)
+Creating Aircraft 83: Pos(60648, 66714, 31235) Speed(236, 159, 0) ArrivalTime(82)
+Creating Aircraft 84: Pos(34714, 70544, 20795) Speed(5, 119, 0) ArrivalTime(83)
+Creating Aircraft 85: Pos(27184, 36629, 18097) Speed(-139, -105, 0) ArrivalTime(84)
+Creating Aircraft 86: Pos(52299, 41637, 28616) Speed(166, 271, 0) ArrivalTime(85)
+Creating Aircraft 87: Pos(71843, 20785, 24122) Speed(45, -113, 0) ArrivalTime(86)
+Creating Aircraft 88: Pos(33574, 77956, 20500) Speed(21, -445, 0) ArrivalTime(87)
+Creating Aircraft 89: Pos(21739, 39492, 36206) Speed(-45, -219, 0) ArrivalTime(88)
+Creating Aircraft 90: Pos(37475, 57040, 17319) Speed(66, 238, 0) ArrivalTime(89)
+Creating Aircraft 91: Pos(44491, 71337, 25844) Speed(292, 111, 0) ArrivalTime(90)
+Creating Aircraft 92: Pos(74626, 26415, 32499) Speed(125, -7, 0) ArrivalTime(91)
+Creating Aircraft 93: Pos(43519, 65364, 37669) Speed(305, -406, 0) ArrivalTime(92)
+Creating Aircraft 94: Pos(60089, 73325, 23841) Speed(-264, 9, 0) ArrivalTime(93)
+Creating Aircraft 95: Pos(64522, 28137, 34421) Speed(-421, 36, 0) ArrivalTime(94)
+Creating Aircraft 96: Pos(30865, 45132, 30515) Speed(-137, -3, 0) ArrivalTime(95)
+Creating Aircraft 97: Pos(68828, 55823, 31314) Speed(-282, 185, 0) ArrivalTime(96)
+Creating Aircraft 98: Pos(72930, 50712, 21909) Speed(-95, 302, 0) ArrivalTime(97)
+Creating Aircraft 99: Pos(47678, 60054, 36494) Speed(105, -273, 0) ArrivalTime(98)
+Creating Aircraft 100: Pos(74586, 63234, 17287) Speed(78, 244, 0) ArrivalTime(99)
+Creating Aircraft 101: Pos(55906, 78340, 33374) Speed(186, -367, 0) ArrivalTime(100)
+Creating Aircraft 102: Pos(42682, 42528, 21942) Speed(-268, 118, 0) ArrivalTime(101)
+Creating Aircraft 103: Pos(23114, 49654, 38049) Speed(341, 296, 0) ArrivalTime(102)
+Creating Aircraft 104: Pos(78071, 35779, 29900) Speed(-4, -180, 0) ArrivalTime(103)
+Creating Aircraft 105: Pos(73345, 30573, 24598) Speed(160, -23, 0) ArrivalTime(104)
+Creating Aircraft 106: Pos(20718, 70771, 25025) Speed(51, 130, 0) ArrivalTime(105)
+Creating Aircraft 107: Pos(41526, 79966, 21705) Speed(-208, 0, 0) ArrivalTime(106)
+Creating Aircraft 108: Pos(40388, 54691, 19222) Speed(-55, 191, 0) ArrivalTime(107)
+Creating Aircraft 109: Pos(40759, 69870, 33282) Speed(124, -283, 0) ArrivalTime(108)
+Creating Aircraft 110: Pos(22055, 68292, 30500) Speed(465, 17, 0) ArrivalTime(109)
+Plane 2 added to airspace
+Plane 3 added to airspace
+Plane 4 added to airspace
+Plane 5 added to airspace
+Plane 6 added to airspace
+Plane 7 added to airspace
+Plane 8 added to airspace
+Plane 9 added to airspace
+Plane 10 added to airspace
+Plane 11 added to airspace
+Plane 12 added to airspace
+Plane 13 added to airspace
+Plane 14 added to airspace
+Plane 15 added to airspace
+Plane 16 added to airspace
+Plane 17 added to airspace
+Plane 18 added to airspace
+Plane 19 added to airspace
+Plane 20 added to airspace
+Plane 21 added to airspace
+Plane 22 added to airspace
+Plane 23 added to airspace
+Plane 24 added to airspace
+Plane 25 added to airspace
+Plane 26 added to airspace
+Plane 27 added to airspace
+Plane 28 added to airspace
+Plane 29 added to airspace
+Plane 30 added to airspace
+Plane 31 added to airspace
+Plane 32 added to airspace
+Plane 33 added to airspace
+Plane 34 added to airspace
+Plane 35 added to airspace
+Plane 36 added to airspace
+Plane 37 added to airspace
+Plane 38 added to airspace
+Plane 39 added to airspace
+Plane 40 added to airspace
+Plane 41 added to airspace
+Plane 42 added to airspace
+Plane 43 added to airspace
+Plane 44 added to airspace
+Plane 45 added to airspace
+Plane 46 added to airspace
+Plane 47 added to airspace
+Plane 48 added to airspace
+Plane 49 added to airspace
+Plane 50 added to airspace
+Plane 51 added to airspace
+Plane 52 added to airspace
+Plane 53 added to airspace
+Plane 54 added to airspace
+Plane 55 added to airspace
+Plane 56 added to airspace
+Plane 57 added to airspace
+Plane 58 added to airspace
+Plane 59 added to airspace
+Plane 60 added to airspace
+Plane 61 added to airspace
+Plane 62 added to airspace
+Plane 63 added to airspace
+Plane 64 added to airspace
+Plane 65 added to airspace
+Plane 66 added to airspace
+Plane 67 added to airspace
+Plane 68 added to airspace
+Plane 69 added to airspace
+Plane 70 added to airspace
+Plane 71 added to airspace
+Plane 72 added to airspace
+Plane 73 added to airspace
+Plane 74 added to airspace
+Plane 75 added to airspace
+Plane 76 added to airspace
+Plane 77 added to airspace
+Plane 78 added to airspace
+Plane 79 added to airspace
+Plane 80 added to airspace
+Plane 81 added to airspace
+Plane 82 added to airspace
+Plane 83 added to airspace
+Plane 84 added to airspace
+Plane 85 added to airspace
+Plane 86 added to airspace
+Plane 87 added to airspace
+Plane 88 added to airspace
+Plane 89 added to airspace
+Plane 90 added to airspace
+Plane 91 added to airspace
+Plane 92 added to airspace
+Plane 93 added to airspace
+Plane 94 added to airspace
+Plane 95 added to airspace
+Plane 96 added to airspace
+Plane 97 added to airspace
+Plane 98 added to airspace
+Plane 99 added to airspace
+Plane 100 added to airspace
+Plane 101 added to airspace
+Plane 102 added to airspace
+Plane 103 added to airspace
+Plane 104 added to airspace
+Plane 105 added to airspace
+Plane 106 added to airspace
+Plane 107 added to airspace
+Plane 108 added to airspace
+Plane 109 added to airspace
+Plane 110 added to airspace
+Plane 9 removed from airspace
+Plane 11 removed from airspace
+Plane 10 removed from airspace
+Plane 12 removed from airspace
+Plane 1 removed from airspace
+Plane 23 removed from airspace
+Plane 16 removed from airspace
+Plane 3 removed from airspace
+Plane 30 removed from airspace
+Plane 20 removed from airspace
+Plane 25 removed from airspace
+Plane 41 removed from airspace
+Plane 33 removed from airspace
+Plane 13 removed from airspace
+Plane 34 removed from airspace
+Plane 8 removed from airspace
+Plane 19 removed from airspace
+Plane 26 removed from airspace
+Plane 38 removed from airspace
+Plane 52 removed from airspace
+Plane 59 removed from airspace
+Plane 29 removed from airspace
+Plane 22 removed from airspace
+Plane 49 removed from airspace
+Plane 60 removed from airspace
+Plane 37 removed from airspace
+Plane 43 removed from airspace
+Plane 15 removed from airspace
+Plane 27 removed from airspace
+Plane 40 removed from airspace
+Plane 47 removed from airspace
+Plane 48 removed from airspace
+Plane 32 removed from airspace
+Plane 76 removed from airspace
+Plane 14 removed from airspace
+Plane 28 removed from airspace
+Plane 58 removed from airspace
+Plane 2 removed from airspace
+Plane 39 removed from airspace
+Plane 5 removed from airspace
+Plane 6 removed from airspace
+Plane 63 removed from airspace
+Plane 36 removed from airspace
+Plane 35 removed from airspace
+Plane 51 removed from airspace
+Plane 4 removed from airspace
+Plane 95 removed from airspace
+Plane 83 removed from airspace
+Plane 100 removed from airspace
+Plane 7 removed from airspace
+Plane 93 removed from airspace
+Plane 24 removed from airspace
+Plane 77 removed from airspace
+Plane 69 removed from airspace
+Plane 73 removed from airspace
+Plane 18 removed from airspace
+Plane 45 removed from airspace
+Plane 98 removed from airspace
+Plane 102 removed from airspace
+Plane 54 removed from airspace
+Plane 17 removed from airspace
+Plane 88 removed from airspace
+Plane 53 removed from airspace
+Plane 71 removed from airspace
+Plane 21 removed from airspace
+Plane 42 removed from airspace
+Plane 61 removed from airspace
+Plane 89 removed from airspace
+Plane 31 removed from airspace
+Plane 87 removed from airspace
+Plane 90 removed from airspace
+Plane 78 removed from airspace
+Plane 105 removed from airspace
+Plane 66 removed from airspace
+Plane 74 removed from airspace
+Plane 103 removed from airspace
+Plane 82 removed from airspace
+Plane 110 removed from airspace
+Plane 44 removed from airspace
+Plane 56 removed from airspace
+Plane 57 removed from airspace
+Plane 85 removed from airspace
+Plane 65 removed from airspace
+Plane 91 removed from airspace
+Plane 64 removed from airspace
+Plane 46 removed from airspace
+Plane 70 removed from airspace
+Plane 50 removed from airspace
+Plane 67 removed from airspace
+Plane 55 removed from airspace
+Plane 92 removed from airspace
+Plane 68 removed from airspace
+Plane 75 removed from airspace
+Plane 62 removed from airspace
+Plane 79 removed from airspace
+Plane 86 removed from airspace
+Plane 104 removed from airspace
+Plane 107 removed from airspace
+Plane 81 removed from airspace
+Plane 101 removed from airspace
+Plane 72 removed from airspace
+Plane 99 removed from airspace
+Plane 80 removed from airspace
+Plane 94 removed from airspace
+Plane 96 removed from airspace
+Plane 106 removed from airspace
+Plane 84 removed from airspace
+Plane 97 removed from airspace
+Plane 108 removed from airspace
+Plane 109 removed from airspace
+All aircraft have finished their tasks and are no longer active.
+Main function received signal that all aircraft are inactive.
+[timing] Radar poll + shm write: 354 cycles, best 0.047 ms, avg 2.524 ms, worst 4.803 ms (at 109 aircraft)
+Radar: simulation over, notifying readers...

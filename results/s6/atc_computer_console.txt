@@ -1,0 +1,61 @@
+Waiting for Radar to create /group_ap_radar_shm...
+Shared memory /group_ap_radar_shm initialized successfully.
+Starting monitoring thread.
+
+================ OPERATOR CONSOLE ================
+ speed <id> <vx> <vy> <vz>   change velocity (heading)
+ alt   <id> <z>              change altitude
+ pos   <id> <x> <y> <z>      move aircraft
+ info  <id>                  show aircraft details
+ lookahead <seconds>         collision prediction window
+ help                        show this list
+ exit                        close the console
+==================================================
+No planes in airspace (t=
+0s). Waiting...
+ [t=6s] *** COLLISION WARNING: Aircraft 2 and 7 within 180s ***
+ [t=13s] *** COLLISION WARNING: Aircraft 5 and 14 within 180s ***
+ [t=32s] *** COLLISION WARNING: Aircraft 14 and 33 within 180s ***
+ [t=33s] *** COLLISION WARNING: Aircraft 25 and 34 within 180s ***
+ [t=39s] *** COLLISION WARNING: Aircraft 39 and 40 within 180s ***
+ [t=41s] *** COLLISION WARNING: Aircraft 9 and 42 within 180s ***
+ [t=44s] *** COLLISION WARNING: Aircraft 18 and 44 within 180s ***
+[t=46s] Conflict cleared: Aircraft 5 and 14
+ [t=61s] *** COLLISION WARNING: Aircraft 30 and 62 within 180s ***
+[t=61s] Conflict cleared: Aircraft 14 and 33
+ [t=65s] *** COLLISION WARNING: Aircraft 53 and 66 within 180s ***
+ [t=65s] *** COLLISION WARNING: Aircraft 59 and 66 within 180s ***
+ [t=66s] *** COLLISION WARNING: Aircraft 62 and 67 within 180s ***
+ [t=69s] *** COLLISION WARNING: Aircraft 33 and 70 within 180s ***
+ [t=69s] *** COLLISION WARNING: Aircraft 65 and 70 within 180s ***
+ [t=70s] *** COLLISION WARNING: Aircraft 27 and 71 within 180s ***
+[t=70s] Conflict cleared: Aircraft 53 and 66
+ [t=71s] *** COLLISION WARNING: Aircraft 49 and 72 within 180s ***
+[t=73s] Conflict cleared: Aircraft 9 and 42
+[t=78s] Conflict cleared: Aircraft 2 and 7
+[t=80s] Conflict cleared: Aircraft 27 and 71
+ [t=81s] *** COLLISION WARNING: Aircraft 68 and 82 within 180s ***
+[t=86s] Conflict cleared: Aircraft 33 and 70
+ [t=87s] *** COLLISION WARNING: Aircraft 29 and 88 within 180s ***
+ [t=87s] *** COLLISION WARNING: Aircraft 84 and 88 within 180s ***
+[t=87s] Conflict cleared: Aircraft 30 and 62
+[t=87s] Conflict cleared: Aircraft 59 and 66
+[t=90s] Conflict cleared: Aircraft 39 and 40
+ [t=97s] *** COLLISION WARNING: Aircraft 33 and 98 within 180s ***
+ [t=98s] *** COLLISION WARNING: Aircraft 61 and 99 within 180s ***
+[t=104s] Conflict cleared: Aircraft 84 and 88
+[t=106s] Conflict cleared: Aircraft 49 and 72
+[t=124s] Conflict cleared: Aircraft 29 and 88
+[t=132s] Conflict cleared: Aircraft 33 and 98
+[t=147s] Conflict cleared: Aircraft 61 and 99
+[t=190s] Conflict cleared: Aircraft 25 and 34
+[t=218s] Conflict cleared: Aircraft 65 and 70
+ [t=229s] *** COLLISION WARNING: Aircraft 62 and 109 within 180s ***
+[t=240s] Conflict cleared: Aircraft 18 and 44
+[t=252s] Conflict cleared: Aircraft 68 and 82
+[t=274s] Conflict cleared: Aircraft 62 and 67
+[t=296s] Conflict cleared: Aircraft 62 and 109
+Radar reports the simulation is over. Stopping monitoring.
+Exiting monitoring loop.
+[timing] Collision check: 354 cycles, best 0.004 ms, avg 0.618 ms, worst 1.377 ms (at 100 aircraft)
+Monitoring stopped. Exiting main.

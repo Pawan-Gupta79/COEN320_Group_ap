@@ -1,0 +1,15 @@
+Reading aircraft from /tmp/s1_low_no_conflict.txt
+Radar: shared memory /group_ap_radar_shm created (5632 bytes)
+Creating Aircraft 1: Pos(10000, 10000, 20000) Speed(500, 400, 0) ArrivalTime(0)
+Creating Aircraft 2: Pos(90000, 20000, 30000) Speed(-500, 300, 0) ArrivalTime(2)
+Plane 1 added to airspace
+Creating Aircraft 3: Pos(50000, 90000, 36000) Speed(100, -500, 0) ArrivalTime(4)
+Plane 2 added to airspace
+Plane 3 added to airspace
+Plane 1 removed from airspace
+Plane 2 removed from airspace
+Plane 3 removed from airspace
+All aircraft have finished their tasks and are no longer active.
+Main function received signal that all aircraft are inactive.
+[timing] Radar poll + shm write: 184 cycles, best 0.038 ms, avg 0.094 ms, worst 0.124 ms (at 3 aircraft)
+Radar: simulation over, notifying readers...

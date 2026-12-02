@@ -19,7 +19,6 @@
 const double CONSTRAINT_X = 3000;
 const double CONSTRAINT_Y = 3000;
 const double CONSTRAINT_Z = 1000;
-const double CONSTRAINT_HORIZONTAL = 3000;  // radius of the horizontal separation circle
 
 #include "Msg_structs.h"  // Include the structure definition for msg_plane_info
 

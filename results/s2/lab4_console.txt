@@ -1,0 +1,24 @@
+Reading aircraft from group_ap_planes.txt
+Radar: shared memory /group_ap_radar_shm created (5632 bytes)
+Creating Aircraft 1: Pos(95750, 59850, 29950) Speed(250, 150, 50) ArrivalTime(0)
+Creating Aircraft 2: Pos(75000, 45000, 35000) Speed(500, 100, -75) ArrivalTime(5)
+Plane 1 added to airspace
+Creating Aircraft 3: Pos(95750, 59850, 29950) Speed(250, 150, 50) ArrivalTime(3)
+Creating Aircraft 4: Pos(75000, 45000, 35000) Speed(500, 100, -75) ArrivalTime(8)
+Creating Aircraft 5: Pos(95750, 59850, 29950) Speed(250, 150, 50) ArrivalTime(5)
+Creating Aircraft 6: Pos(75000, 45000, 35000) Speed(500, 100, -75) ArrivalTime(10)
+Plane 3 added to airspace
+Plane 2 added to airspace
+Plane 5 added to airspace
+Plane 4 added to airspace
+Plane 6 added to airspace
+Plane 1 removed from airspace
+Plane 3 removed from airspace
+Plane 5 removed from airspace
+Plane 2 removed from airspace
+Plane 4 removed from airspace
+Plane 6 removed from airspace
+All aircraft have finished their tasks and are no longer active.
+Main function received signal that all aircraft are inactive.
+[timing] Radar poll + shm write: 60 cycles, best 0.040 ms, avg 0.123 ms, worst 0.312 ms (at 6 aircraft)
+Radar: simulation over, notifying readers...

@@ -1,0 +1,23 @@
+Waiting for Radar to create /group_ap_radar_shm...
+Shared memory /group_ap_radar_shm initialized successfully.
+Starting monitoring thread.
+
+================ OPERATOR CONSOLE ================
+ speed <id> <vx> <vy> <vz>   change velocity (heading)
+ alt   <id> <z>              change altitude
+ pos   <id> <x> <y> <z>      move aircraft
+ info  <id>                  show aircraft details
+ lookahead <seconds>         collision prediction window
+ help                        show this list
+ exit                        close the console
+==================================================
+No planes in airspace (t=
+0s). Waiting...
+ [t=14s] *** COLLISION WARNING: Aircraft 2 and 15 within 180s ***
+ [t=17s] *** COLLISION WARNING: Aircraft 5 and 18 within 180s ***
+[t=52s] Conflict cleared: Aircraft 5 and 18
+[t=110s] Conflict cleared: Aircraft 2 and 15
+Radar reports the simulation is over. Stopping monitoring.
+Exiting monitoring loop.
+[timing] Collision check: 286 cycles, best 0.006 ms, avg 0.201 ms, worst 0.478 ms (at 50 aircraft)
+Monitoring stopped. Exiting main.

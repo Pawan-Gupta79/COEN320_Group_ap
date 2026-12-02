@@ -1,0 +1,33 @@
+Shared memory /group_ap_radar_shm initialized successfully.
+Starting monitoring thread.
+
+================ OPERATOR CONSOLE ================
+ speed <id> <vx> <vy> <vz>   change velocity (heading)
+ alt   <id> <z>              change altitude
+ pos   <id> <x> <y> <z>      move aircraft
+ info  <id>                  show aircraft details
+ lookahead <seconds>         collision prediction window
+ help                        show this list
+ exit                        close the console
+==================================================
+ [t=
+89s] *** COLLISION WARNING: Aircraft 1 and 2 within 180s ***
+ *** WARNING: radar data has not changed for 5 s (Radar not responding?). Showing last known positions. ***
+No planes in airspace (t=0s). Waiting...
+Radar data is updating again (t=0s).
+[t=0s] Conflict cleared: Aircraft 1 and 2
+ [t=1s] *** COLLISION WARNING: Aircraft 1 and 2 within 180s ***
+info 1
+Aircraft 1 @ t=5s
+  position  (12400, 50000, 30000)
+  velocity  (400, 0, 0)  |v| = 400 per s
+OK
+lookahead 60
+ComputerSystem: collision look-ahead is now 60s
+OK
+[t=25s] Conflict cleared: Aircraft 1 and 2
+ [t=36s] *** COLLISION WARNING: Aircraft 1 and 2 within 60s ***
+alt 2 33000
+CommunicationsSystem: command delivered to aircraft 2
+OK
+[t=63s] Conflict cleared: Aircraft 1 and 2

@@ -121,7 +121,9 @@ void ComputerSystem::monitorAirspace() {
 		checkCollision(snap.timestamp, snap.planes);
 		if (!snap.planes.empty()) timing.stop(static_cast<int>(snap.planes.size()));
 
-		if (snap.timestamp >= nextHistoryLog) {
+		// second test: radar time went back (new Radar), restart the 30 s schedule
+		if (snap.timestamp >= nextHistoryLog ||
+		    nextHistoryLog > snap.timestamp + HISTORY_PERIOD_S) {
 			logAirspace(snap);
 			nextHistoryLog = snap.timestamp + HISTORY_PERIOD_S;
 		}
@@ -204,28 +206,6 @@ static void axisConflictInterval(double d, double v, double C, double& lo, doubl
 	hi = std::max(t1, t2);
 }
 
-// Time interval in which the horizontal distance sqrt((dx + vx*t)^2 + (dy + vy*t)^2) < R
-static void horizontalConflictInterval(double dx, double dy, double vx, double vy, double R,
-                                       double& lo, double& hi) {
-	const double INF = std::numeric_limits<double>::infinity();
-	double a = vx * vx + vy * vy;
-	double b = 2.0 * (dx * vx + dy * vy);
-	double c = dx * dx + dy * dy - R * R;
-	if (a < 1e-9) {  // same horizontal velocity: the distance never changes
-		if (c < 0) { lo = -INF; hi = INF; }
-		else       { lo = INF;  hi = -INF; }
-		return;
-	}
-	double disc = b * b - 4.0 * a * c;
-	if (disc <= 0) {  // never closer than R
-		lo = INF; hi = -INF;
-		return;
-	}
-	double root = std::sqrt(disc);
-	lo = (-b - root) / (2.0 * a);
-	hi = (-b + root) / (2.0 * a);
-}
-
 bool ComputerSystem::checkAxes(msg_plane_info plane1, msg_plane_info plane2) {
     // COEN320 Task 3.4
     // A collision is defined as two planes entering the defined airspace constraints within the time constraint
@@ -238,9 +218,9 @@ bool ComputerSystem::checkAxes(msg_plane_info plane1, msg_plane_info plane2) {
     double hi = static_cast<double>(timeConstraintCollisionFreq.load());
 
     double axLo, axHi;
-    horizontalConflictInterval(plane2.PositionX - plane1.PositionX, plane2.PositionY - plane1.PositionY,
-                               plane2.VelocityX - plane1.VelocityX, plane2.VelocityY - plane1.VelocityY,
-                               CONSTRAINT_HORIZONTAL, axLo, axHi);
+    axisConflictInterval(plane2.PositionX - plane1.PositionX, plane2.VelocityX - plane1.VelocityX, CONSTRAINT_X, axLo, axHi);
+    lo = std::max(lo, axLo); hi = std::min(hi, axHi);
+    axisConflictInterval(plane2.PositionY - plane1.PositionY, plane2.VelocityY - plane1.VelocityY, CONSTRAINT_Y, axLo, axHi);
     lo = std::max(lo, axLo); hi = std::min(hi, axHi);
     axisConflictInterval(plane2.PositionZ - plane1.PositionZ, plane2.VelocityZ - plane1.VelocityZ, CONSTRAINT_Z, axLo, axHi);
     lo = std::max(lo, axLo); hi = std::min(hi, axHi);

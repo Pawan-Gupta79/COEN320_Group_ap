@@ -1,0 +1,16 @@
+Reading aircraft from /tmp/s3_head_on.txt
+Radar: shared memory /group_ap_radar_shm created (5632 bytes)
+Creating Aircraft 1: Pos(10000, 50000, 30000) Speed(400, 0, 0) ArrivalTime(0)
+Creating Aircraft 2: Pos(90000, 50000, 30000) Speed(-400, 0, 0) ArrivalTime(0)
+Plane 1 added to airspace
+Creating Aircraft 3: Pos(50000, Plane 10000, 2 added to airspace
+31500) Speed(0, 400, 0) ArrivalTime(0)
+Plane 3 added to airspace
+Aircraft 2: new altitude 33000
+Plane 2 removed from airspace
+Plane 1 removed from airspace
+Plane 3 removed from airspace
+All aircraft have finished their tasks and are no longer active.
+Main function received signal that all aircraft are inactive.
+[timing] Radar poll + shm write: 225 cycles, best 0.095 ms, avg 0.104 ms, worst 0.210 ms (at 3 aircraft)
+Radar: simulation over, notifying readers...
